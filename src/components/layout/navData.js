@@ -61,12 +61,14 @@ export const mainNav = [
       { label: 'MBA', href: '/mba' },
       { label: 'BBA', href: '/bba' },
       { label: 'BCA', href: '/bca' },
+    ],
+  },
+  {
+    label: 'Admissions',
+    children: [
       { label: 'MBA vs PGDM', href: '/mba-vs-pgdm' },
       { label: 'Scholarships', href: '/scholarships' },
-      { label: 'Career @ IPS BUSINESS SCHOOL', href: '/career-ips-business-school' },
-      { label: 'Anti Ragging', href: '/anti-ragging' },
       { label: 'Education Loan', href: '/documents-required-for-education-loan' },
-      { label: 'Terms and Conditions', href: '/terms-conditions' },
     ],
   },
   { label: "LIFE@IPS", href: '/life-at-ips' },

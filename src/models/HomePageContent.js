@@ -86,6 +86,12 @@ const TestimonialImageSchema = new mongoose.Schema({
   order: { type: Number, default: 0 },
 });
 
+const HomeFaqItemSchema = new mongoose.Schema({
+  question: { type: String, required: true },
+  answer: { type: String, required: true },
+  order: { type: Number, default: 0 },
+});
+
 // ─── Main Schema ───────────────────────────────────────────────────────────────
 
 const HomePageContentSchema = new mongoose.Schema(
@@ -105,6 +111,7 @@ const HomePageContentSchema = new mongoose.Schema(
         'videoGallery',
         'achievers',
         'testimonials',
+        'faq',
       ],
     },
 
@@ -155,6 +162,11 @@ const HomePageContentSchema = new mongoose.Schema(
     testimonialsDescription: { type: String, default: '' },
     testimonialImages: [TestimonialImageSchema],
 
+    // ── Home FAQ ───────────────────────────────────────────────────────────────
+    faqHeading: { type: String, default: 'Frequently Asked Questions' },
+    faqSubHeading: { type: String, default: '' },
+    faqItems: [HomeFaqItemSchema],
+
     // ── Apply Now — kept static, not managed via DB ──────────────────────────
   },
   {
@@ -162,8 +174,10 @@ const HomePageContentSchema = new mongoose.Schema(
   }
 );
 
-const HomePageContent =
-  mongoose.models.HomePageContent ||
-  mongoose.model('HomePageContent', HomePageContentSchema);
+// Delete any cached model so schema changes (e.g. new enum values) take effect
+// immediately without requiring a full server restart.
+delete mongoose.models.HomePageContent;
+
+const HomePageContent = mongoose.model('HomePageContent', HomePageContentSchema);
 
 export default HomePageContent;

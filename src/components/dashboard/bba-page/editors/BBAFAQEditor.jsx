@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import BBASectionEditorShell from '../BBASectionEditorShell';
 import SortableList from '../../home-page/SortableList';
+import RichTextEditor from '../../RichTextEditor';
 import { ChevronDown } from 'lucide-react';
 
 function FAQItem({ item, index, update }) {
@@ -30,13 +31,13 @@ function FAQItem({ item, index, update }) {
       {expanded && (
         <div>
           <label className="block text-[11px] font-semibold text-[#4a5568] uppercase tracking-wide mb-1">Answer</label>
-          <textarea
-            rows={4}
-            value={item.answer || ''}
-            onChange={(e) => update({ answer: e.target.value })}
-            placeholder="FAQ answer…"
-            className="w-full border border-[#e2e8f0] rounded-lg px-3 py-2 text-[13px] focus:outline-none focus:border-[#eb5905] transition resize-none"
-          />
+          <div className="border border-[#e2e8f0] rounded-lg overflow-hidden">
+            <RichTextEditor
+              value={item.answer || ''}
+              onChange={(html) => update({ answer: html })}
+              placeholder="FAQ answer…"
+            />
+          </div>
         </div>
       )}
     </div>

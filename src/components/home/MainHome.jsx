@@ -11,6 +11,7 @@ import OurAchievers from './OurAchievers';
 import StudentTestimonials from './StudentTestimonials';
 import ApplyNow from './ApplyNow';
 import CampusNews from './CampusNews';
+import HomeFaq from './HomeFaq';
 
 export default function MainHome({
   // Campus News (existing dynamic data from DB)
@@ -33,6 +34,7 @@ export default function MainHome({
       <StudentTestimonials data={homeContent.testimonials} />
       <ApplyNow />
       <CampusNews placementsNews={placementsNews} ipsNews={ipsNews} blogs={blogs} />
+      <HomeFaq data={homeContent.faq} />
     </>
   );
 }

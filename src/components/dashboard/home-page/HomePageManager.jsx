@@ -10,6 +10,7 @@ import PlacementsEditor from './editors/PlacementsEditor';
 import VideoGalleryEditor from './editors/VideoGalleryEditor';
 import AchieversEditor from './editors/AchieversEditor';
 import TestimonialsEditor from './editors/TestimonialsEditor';
+import HomeFaqEditor from './editors/HomeFaqEditor';
 
 // Sections list
 import HomePageSectionsPage from './HomePageSectionsPage';
@@ -24,6 +25,7 @@ const EDITOR_MAP = {
   videoGallery: VideoGalleryEditor,
   achievers: AchieversEditor,
   testimonials: TestimonialsEditor,
+  faq: HomeFaqEditor,
 };
 
 /**

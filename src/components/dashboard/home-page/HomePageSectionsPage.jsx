@@ -13,6 +13,7 @@ import {
   Award,
   Users,
   CheckCircle2,
+  HelpCircle,
   Loader2,
   ExternalLink,
   RefreshCw,
@@ -86,6 +87,13 @@ const SECTIONS = [
     description: 'Heading, description, and testimonial slide images',
     icon: Users,
     color: '#06B6D4',
+  },
+  {
+    key: 'faq',
+    label: 'FAQ',
+    description: 'Frequently asked questions shown below Campus News',
+    icon: HelpCircle,
+    color: '#8B5CF6',
   },
 ];
 

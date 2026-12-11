@@ -541,13 +541,13 @@ export default function BBACourseDetail({ bbaContent = {} }) {
                           </button>
                           {openFAQ === index && (
                             <motion.div
-                              className="px-6 py-4 bg-white text-[#444444] lg:text-[14px] text-[14px] font-rubik leading-relaxed whitespace-pre-line"
+                              className="px-6 py-4 bg-white text-[#444444] lg:text-[14px] text-[14px] font-rubik leading-relaxed prose prose-sm max-w-none"
                               initial={{ height: 0, opacity: 0 }}
                               animate={{ height: 'auto', opacity: 1 }}
                               exit={{ height: 0, opacity: 0 }}
                               transition={{ duration: 0.3 }}
                             >
-                              {faq.answer}
+                              {parse(faq.answer || '')}
                             </motion.div>
                           )}
                         </motion.div>
