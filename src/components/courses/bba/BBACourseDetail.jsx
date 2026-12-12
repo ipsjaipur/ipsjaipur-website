@@ -108,6 +108,7 @@ const NAV_SECTIONS = [
   { id: 'documents-required', label: 'Documents Required' },
   { id: 'selection-procedure', label: 'Selection Procedure' },
   { id: 'fee-structure', label: 'Fee Structure' },
+  { id: 'faq', label: 'FAQs' },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -207,6 +208,7 @@ export default function BBACourseDetail({ bbaContent = {} }) {
   const hasFee = !!(feeEnglishText || feeHindiText);
 
   // ── FAQ ───────────────────────────────────────────────────────────────────
+  const faqHeading = faqData.faqHeading || '';
   const faqs = faqData.faqs?.length > 0 ? [...faqData.faqs].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)) : [];
   const hasFaqs = faqs.length > 0;
 
@@ -519,7 +521,8 @@ export default function BBACourseDetail({ bbaContent = {} }) {
 
                 {/* ── FAQ ──────────────────────────────────────────────────── */}
                 {hasFaqs && (
-                  <div className="mt-8">
+                  <div id="faq" className="mt-8">
+                    {faqHeading && <h2 className="text-lg font-bold text-gray-800 mb-4 font-rubik">{faqHeading}</h2>}
                     <div className="space-y-4">
                       {faqs.map((faq, index) => (
                         <motion.div
