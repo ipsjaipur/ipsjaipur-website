@@ -1,29 +1,7 @@
 import "./globals.css";
 import "./app.css";
-import { Rubik, Montserrat, Figtree } from 'next/font/google';
 import ClientLayout from "./ClientLayout";
 import Script from 'next/script';
-
-const rubik = Rubik({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-  variable: '--font-rubik',
-  display: 'swap',
-});
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-  variable: '--font-montserrat',
-  display: 'swap',
-});
-
-const figtree = Figtree({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-  variable: '--font-figtree',
-  display: 'swap',
-});
 
 export const metadata = {
   other: {
@@ -33,11 +11,18 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`h-full antialiased ${rubik.variable} ${montserrat.variable} ${figtree.variable}`}>
+    <html lang="en" className="h-full antialiased">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
         <meta property="og:type" content="course" />
         <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48" />
+        {/* Google Fonts — preconnect + stylesheet */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&family=Figtree:wght@300;400;500;600;700;800;900&display=swap"
+        />
         {/* Suppress GTM errors caused by ad blockers */}
         <Script id="error-handler" strategy="beforeInteractive">
           {`window.addEventListener('unhandledrejection',function(e){if(e.reason&&e.reason.message&&e.reason.message.includes('Failed to fetch')&&(e.reason.stack.includes('googletagmanager')||e.reason.stack.includes('chrome-extension'))){e.preventDefault();}});`}
