@@ -11,6 +11,22 @@ const nextConfig = {
     root: __dirname,
   },
 
+  // Skip ESLint during build (run separately in CI)
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+
+  // Faster builds with package tree-shaking
+  experimental: {
+    optimizePackageImports: [
+      'lucide-react',
+      'framer-motion',
+      '@tiptap/react',
+      '@tiptap/starter-kit',
+      'swiper',
+    ],
+  },
+
   serverExternalPackages: ['mongoose', 'mongodb'],
   env: {
     VERSION: "1.0.0",
