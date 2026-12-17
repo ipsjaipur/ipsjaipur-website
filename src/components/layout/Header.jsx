@@ -413,6 +413,7 @@ export default function Header() {
                   <span className="ipr-shimmer" aria-hidden="true" />
                   <span className="w-2 h-2 rounded-full bg-[#eb5905] animate-pulse relative z-10" />
                   <span className="relative z-10">{stripText}</span>
+                  <span className="text-[11px] text-[#ff7c31]"> (RAGISTARTION LINK)</span>
                 </Link>
               </div>
             )}

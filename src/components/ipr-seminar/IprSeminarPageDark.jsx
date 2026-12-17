@@ -158,24 +158,122 @@ function FaqList({ faqs = [] }) {
 }
 
 // ─── Main dark-theme component ────────────────────────────────────────────────
-// ─── Zephyr 2026 — 3 static PDF download buttons ─────────────────────────────
-const ZEPHYR_PDFS = [
+// ─── Zephyr 2026 — Invitation PDFs ───────────────────────────────────────────
+const ZEPHYR_INVITATION_PDFS = [
   {
     label: 'Guest Invitation',
-    file: '/guest-invitation-2026.pdf',
+    file: '/pdfs/GUEST INVITATION - ZEPHYR 2026.pdf',
     download: 'Guest-Invitation-Zephyr-2026.pdf',
   },
   {
     label: 'Institutional Invitation',
-    file: '/institutional-invitation.pdf',
+    file: '/pdfs/INSTITUTIONAL INVITATION-ZEPHYR 2026.pdf',
     download: 'Institutional-Invitation-Zephyr-2026.pdf',
   },
+];
+
+// ─── Zephyr 2026 — Rule Book PDFs (shown in popup) ───────────────────────────
+const RULE_BOOK_PDFS = [
+  { label: 'Rangrez', file: '/pdfs/Rangrez Rule Book Zephyr 2026.pdf', download: 'Rangrez-Rule-Book-Zephyr-2026.pdf' },
+  { label: 'Bulls and Bear', file: '/pdfs/Bulls and Bear rule book pdf.pdf', download: 'Bulls-and-Bear-Rule-Book.pdf' },
   {
-    label: 'Sponsorship Proposal',
-    file: '/Sponsorship-Proposal Zephyr_2026.pdf',
-    download: 'Sponsorship-Proposal-Zephyr-2026.pdf',
+    label: 'Dashboard Dynasty',
+    file: '/pdfs/Dashboard Dynasty Rule Book.pdf',
+    download: 'Dashboard-Dynasty-Rule-Book.pdf',
+  },
+  { label: 'Crescendo', file: '/pdfs/Crescendo Rule Book.pdf', download: 'Crescendo-Rule-Book.pdf' },
+  { label: 'Melody Makers', file: '/pdfs/Melody Makers Rule Book.pdf', download: 'Melody-Makers-Rule-Book.pdf' },
+  { label: 'Web Wonders', file: '/pdfs/Web Wonders Rule Book.pdf', download: 'Web-Wonders-Rule-Book.pdf' },
+  { label: 'Blind Coding', file: '/pdfs/Blind Coding Rulebook.pdf', download: 'Blind-Coding-Rulebook.pdf' },
+  { label: 'Quiz Quest', file: '/pdfs/Quiz Quest Rule Book.pdf', download: 'Quiz-Quest-Rule-Book.pdf' },
+  {
+    label: 'Fireless Platter',
+    file: '/pdfs/Fireless Platter Rule Book.pdf',
+    download: 'Fireless-Platter-Rule-Book.pdf',
+  },
+  {
+    label: 'Case Solution Saga',
+    file: '/pdfs/Case Solution Saga Rule Book.pdf',
+    download: 'Case-Solution-Saga-Rule-Book.pdf',
   },
 ];
+
+// ─── Rule Book Popup ──────────────────────────────────────────────────────────
+function RuleBookPopup({ onClose, onDownload }) {
+  return (
+    <AnimatePresence>
+      <motion.div
+        className="fixed inset-0 z-[999] flex items-end sm:items-center justify-center p-0 sm:p-4"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+      >
+        {/* Backdrop */}
+        <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
+
+        {/* Panel */}
+        <motion.div
+          className="relative z-10 w-full sm:max-w-lg bg-[#0d1b2e] border border-white/10 rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-2xl"
+          initial={{ y: 60, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 60, opacity: 0 }}
+          transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Header */}
+          <div className="flex items-center justify-between px-5 py-4 border-b border-white/8">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#f5c518]/15 border border-[#f5c518]/25 flex items-center justify-center shrink-0">
+                <BookOpen size={17} className="text-[#f5c518]" />
+              </div>
+              <div>
+                <p className="text-white font-bold text-[15px] leading-tight">Rule Books</p>
+                <p className="text-white/40 text-[11px]">Select an event to download its rule book</p>
+              </div>
+            </div>
+            <button
+              onClick={onClose}
+              className="w-8 h-8 rounded-full bg-white/6 hover:bg-white/14 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Close"
+            >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M1 1l12 12M13 1L1 13" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          {/* List */}
+          <div className="overflow-y-auto max-h-[60vh] sm:max-h-[420px] divide-y divide-white/5 px-2 py-2">
+            {RULE_BOOK_PDFS.map((pdf, i) => (
+              <button
+                key={pdf.download}
+                onClick={() => onDownload(pdf)}
+                className="w-full flex items-center gap-4 px-3 py-3.5 rounded-xl hover:bg-white/6 transition-all duration-150 group cursor-pointer text-left"
+              >
+                <div className="w-8 h-8 rounded-lg bg-[#eb5905]/12 border border-[#eb5905]/20 flex items-center justify-center shrink-0 group-hover:bg-[#eb5905]/20 transition-colors">
+                  <FileText size={15} className="text-[#eb5905]" />
+                </div>
+                <span className="text-white/80 group-hover:text-white text-sm font-medium flex-1 transition-colors">
+                  {pdf.label}
+                </span>
+                <div className="flex items-center gap-1.5 text-[#f5c518] opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                  <Download size={14} />
+                  <span className="text-[11px] font-semibold">Download</span>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Footer hint */}
+          <div className="px-5 py-3 border-t border-white/8 bg-white/[0.02]">
+            <p className="text-white/25 text-[11px] text-center">Tap any event to download its rule book PDF</p>
+          </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
 
 export default function IprSeminarPageDark({ data = {} }) {
   const {
@@ -257,6 +355,8 @@ export default function IprSeminarPageDark({ data = {} }) {
     ctaAudienceTags = ['Students', 'Researchers', 'Entrepreneurs', 'Creators', 'Professionals', 'Innovators'],
   } = data;
 
+  const [ruleBookOpen, setRuleBookOpen] = useState(false);
+
   const handleDownload = () => {
     const link = document.createElement('a');
     link.href = brochurePdfUrl;
@@ -279,6 +379,16 @@ export default function IprSeminarPageDark({ data = {} }) {
 
   return (
     <div className="bg-white font-rubik">
+      {/* ── Rule Book Popup ───────────────────────────────────────────────── */}
+      {isZephyr && ruleBookOpen && (
+        <RuleBookPopup
+          onClose={() => setRuleBookOpen(false)}
+          onDownload={(pdf) => {
+            handleDownloadFile(pdf.file, pdf.download);
+            setRuleBookOpen(false);
+          }}
+        />
+      )}
       {/* ══ HERO ══════════════════════════════════════════════════════════════ */}
       <section className="relative min-h-[580px] lg:min-h-[680px] flex items-center overflow-hidden bg-[#080f1c]">
         {/* Background layers */}
@@ -383,16 +493,27 @@ export default function IprSeminarPageDark({ data = {} }) {
                   {heroRegisterButtonText}
                 </a>
                 {isZephyr ? (
-                  ZEPHYR_PDFS.map((pdf) => (
+                  <>
+                    {/* Rule Book popup trigger */}
                     <button
-                      key={pdf.download}
-                      onClick={() => handleDownloadFile(pdf.file, pdf.download)}
-                      className="cursor-pointer inline-flex items-center gap-2 sm:w-auto w-full justify-center px-5 py-3.5 bg-white/8 hover:bg-white/15 text-white font-bold text-sm rounded-xl border border-white/18 hover:border-[#f5c518]/40 transition-all duration-200 hover:-translate-y-0.5"
+                      onClick={() => setRuleBookOpen(true)}
+                      className="cursor-pointer inline-flex items-center gap-2 sm:w-auto w-full justify-center px-5 py-3.5 bg-[#f5c518]/12 hover:bg-[#f5c518]/22 text-[#f5c518] font-bold text-sm rounded-xl border border-[#f5c518]/30 hover:border-[#f5c518]/60 transition-all duration-200 hover:-translate-y-0.5"
                     >
-                      <Download size={15} />
-                      {pdf.label}
+                      <BookOpen size={15} />
+                      Rule Book
                     </button>
-                  ))
+                    {/* Invitation PDFs */}
+                    {ZEPHYR_INVITATION_PDFS.map((pdf) => (
+                      <button
+                        key={pdf.download}
+                        onClick={() => handleDownloadFile(pdf.file, pdf.download)}
+                        className="cursor-pointer inline-flex items-center gap-2 sm:w-auto w-full justify-center px-5 py-3.5 bg-white/8 hover:bg-white/15 text-white font-bold text-sm rounded-xl border border-white/18 hover:border-[#f5c518]/40 transition-all duration-200 hover:-translate-y-0.5"
+                      >
+                        <Download size={15} />
+                        {pdf.label}
+                      </button>
+                    ))}
+                  </>
                 ) : (
                   <button
                     onClick={handleDownload}
@@ -551,8 +672,8 @@ export default function IprSeminarPageDark({ data = {} }) {
             >
               <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-[#eb5905]/8 via-[#f5c518]/5 to-transparent blur-2xl pointer-events-none" />
               <div
-                className="relative rounded-[1.75rem] overflow-hidden shadow-2xl shadow-[#0d1b2e]/25 border border-white/8 max-w-[520px] mx-auto lg:ml-auto"
-                style={{ aspectRatio: '4/5' }}
+                className="relative rounded-[1.75rem] overflow-hidden shadow-2xl shadow-[#0d1b2e]/25 border border-white/8 max-w-[490px] mx-auto lg:ml-auto"
+                style={{ aspectRatio: '2.8/4' }}
               >
                 <Image
                   src={aboutImageUrl}
