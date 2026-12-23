@@ -3,7 +3,7 @@ import Breadcrumb from '../common/Breadcrumb';
 import { motion } from 'framer-motion';
 import CourseNavigation from '../courses/CourseNavigation';
 import CommonBanner from '../courses/CommonBanner';
-import CourseQuickLinks from '../courses/CourseQuickLinks';
+import { EnquiryFormInline, VideosSection, CertBannersSection, QuickLinksSection } from '../courses/CourseQuickLinks';
 import { cloudinaryImage } from '@/_utils/cloudinaryImage';
 
 export default function MainStudent({ pageContent = {} }) {
@@ -80,17 +80,17 @@ export default function MainStudent({ pageContent = {} }) {
       </div>
 
       <section className="max-w-[1400px] mx-auto md:px-[16px] w-full md:pt-[24px] pb-[64px]">
-        <div className="flex flex-col xl:flex-row gap-6">
-          <motion.div
-            className="flex-1 text-[#444444]"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-          >
-            <div className="flex flex-col md:flex-row md:gap-6 gap-4">
-              <CourseNavigation sections={sections} />
+        <motion.div
+          className="text-[#444444]"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+        >
+          <div className="flex flex-col md:flex-row md:gap-6 gap-4">
+            <CourseNavigation sections={sections} />
 
+            <div className="flex-1 min-w-0 flex flex-col gap-8">
               <div className="border border-[#e9e9e9] bg-white rounded-lg p-6 md:mx-0 mx-[16px]">
                 <motion.div
                   initial={{ opacity: 0 }}
@@ -151,7 +151,7 @@ export default function MainStudent({ pageContent = {} }) {
                       <h4 className="text-[#111111] rubik-font font-medium text-[18px] md:text-[22px]">
                         {sportsClubHeading}
                       </h4>
-                      <img src={sportsClubImageUrl} className="mx-auto px-2" alt={sportsClubImageAlt} />
+                      <img src={sportsClubImageUrl} className="px-2" alt={sportsClubImageAlt} />
                       {sportsClubParagraphs.map((para, i) => (
                         <p
                           key={i}
@@ -167,7 +167,7 @@ export default function MainStudent({ pageContent = {} }) {
                       <h4 className="text-[#111111] rubik-font font-medium text-[18px] md:text-[22px]">
                         {indoorGamesHeading}
                       </h4>
-                      <img src={indoorGamesImageUrl} className="mx-auto px-2" alt={indoorGamesImageAlt} />
+                      <img src={indoorGamesImageUrl} className="px-2" alt={indoorGamesImageAlt} />
                       {indoorGamesParagraphs.map((para, i) => (
                         <p
                           key={i}
@@ -197,11 +197,17 @@ export default function MainStudent({ pageContent = {} }) {
                   </div>
                 </motion.div>
               </div>
-            </div>
-          </motion.div>
 
-          <CourseQuickLinks videoUrls={videoUrls} />
-        </div>
+              {/* ── BOTTOM SECTIONS ──────────────────────────────────── */}
+              <div className="flex flex-col gap-8">
+                                {videoUrls.length > 0 && <VideosSection videoUrls={videoUrls} />}
+                <CertBannersSection />
+                <QuickLinksSection />
+              </div>
+
+            </div>
+          </div>
+        </motion.div>
       </section>
     </>
   );

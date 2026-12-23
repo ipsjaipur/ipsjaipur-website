@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import CourseQuickLinks from '../CourseQuickLinks';
+import { EnquiryFormInline, VideosSection, CertBannersSection, QuickLinksSection } from '../CourseQuickLinks';
 import Image from 'next/image';
 
 export default function AntiRaggingDetail() {
@@ -18,14 +18,13 @@ export default function AntiRaggingDetail() {
 
   return (
     <section className="max-w-[1400px] mx-auto md:px-[16px] w-full md:pt-[24px] pb-[64px]">
-      <div className="flex flex-col xl:flex-row gap-6">
-        {/* Main Content */}
+      <div className="flex flex-col gap-8">
         <motion.div
-          className="flex-1 text-[#505050]"
+          className="text-[#505050]"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
         >
           <div className="border border-[#e9e9e9] bg-white rounded-lg p-6 md:mx-0 mx-[16px]">
             <motion.div initial={false} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
@@ -131,12 +130,26 @@ export default function AntiRaggingDetail() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            
+
+                {/* ?? ENQUIRY FORM ??????????????????????????????????????????? */}
+                <div className="mt-8 pt-8 border-t border-gray-200">
+                  <EnquiryFormInline />
+                </div>
+              </motion.div>
           </div>
         </motion.div>
 
-        {/* Sidebar with Quick Links and Videos */}
-        <CourseQuickLinks videoUrls={videoUrls} />
+
+              <div className="mt-8 pt-8 border-t border-gray-200">
+                <EnquiryFormInline />
+              </div>
+        {/* ── BOTTOM SECTIONS ─────────────────────────────────────────── */}
+        <div className="flex flex-col gap-8">
+          <VideosSection videoUrls={videoUrls} />
+          <CertBannersSection />
+          <QuickLinksSection />
+        </div>
       </div>
     </section>
   );

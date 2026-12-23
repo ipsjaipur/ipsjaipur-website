@@ -4,7 +4,7 @@ import { Autoplay } from 'swiper/modules';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import CourseNavigation from '../courses/CourseNavigation';
-import CourseQuickLinks from '../courses/CourseQuickLinks';
+import { EnquiryFormInline, VideosSection, CertBannersSection, QuickLinksSection } from '../courses/CourseQuickLinks';
 import CommonBanner from '../courses/CommonBanner';
 import Breadcrumb from '../common/Breadcrumb';
 import { cloudinaryImage } from '@/_utils/cloudinaryImage';
@@ -69,140 +69,140 @@ export default function MainFaculty({ pageContent }) {
       <Breadcrumb pageName={bannerTitle} />
 
       <section className="max-w-[1400px] mx-auto md:px-[16px] w-full md:pt-[24px] pb-[64px]">
-        <div className="flex flex-col xl:flex-row gap-6">
-          <motion.div
-            className="flex-1 text-[#444444]"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-          >
-            <div className="flex flex-col md:flex-row md:gap-6 gap-4 max-w-full 2xl:max-w-[1020px] xl:max-w-[990px] lg:max-w-[1120px]">
-              <CourseNavigation sections={sections} />
-
-              <div className="w-full lg:px-0 px-[16px] min-w-0 flex-1">
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5 }}
-                  className="flex flex-col gap-6"
-                >
-                  {/* ── Intro card (#campus anchor) ───────────────────────── */}
-                  <div className="border border-[#e9e9e9]" id="campus">
-                    <div className="py-[10px] px-[24px] md:px-[30px] border-b border-[#e9e9e9] pb-[10px]">
-                      <h2 className="text-[18px] md:text-[24px] font-semibold text-[#e87816] tracking-wide uppercase">
-                        {intro.introHeading}
-                      </h2>
-                      <p className="text-[14px] md:text-[16px] font-semibold text-gray-800">{intro.introSubheading}</p>
-                    </div>
-                    <div className="p-[24px] md:p-[30px]">
-                      <p className="text-[14px] text-[#505050] leading-relaxed text-justify">
-                        {intro.introDescription}
-                      </p>
-                    </div>
+        <motion.div
+          className="text-[#444444]"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+        >
+          <div className="flex flex-col md:flex-row md:gap-6 gap-4">
+            <CourseNavigation sections={sections} />
+            <div className="w-full lg:px-0 px-[16px] min-w-0 flex-1 flex flex-col gap-8">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5 }}
+                className="flex flex-col gap-6"
+              >
+                {/* ── Intro card (#campus anchor) ───────────────────────── */}
+                <div className="border border-[#e9e9e9]" id="campus">
+                  <div className="py-[10px] px-[24px] md:px-[30px] border-b border-[#e9e9e9] pb-[10px]">
+                    <h2 className="text-[18px] md:text-[24px] font-semibold text-[#e87816] tracking-wide uppercase">
+                      {intro.introHeading}
+                    </h2>
+                    <p className="text-[14px] md:text-[16px] font-semibold text-gray-800">{intro.introSubheading}</p>
                   </div>
+                  <div className="p-[24px] md:p-[30px]">
+                    <p className="text-[14px] text-[#505050] leading-relaxed text-justify">{intro.introDescription}</p>
+                  </div>
+                </div>
 
-                  {/* ── Content sections ──────────────────────────────────── */}
-                  {SECTION_ORDER.map((key) => {
-                    const section = pageContent?.[key];
-                    if (!section) return null;
+                {/* ── Content sections ──────────────────────────────────── */}
+                {SECTION_ORDER.map((key) => {
+                  const section = pageContent?.[key];
+                  if (!section) return null;
 
-                    const hasImages = (section.images && section.images.length > 0) || section.image;
+                  const hasImages = (section.images && section.images.length > 0) || section.image;
 
-                    return (
-                      <div key={key} id={key} className="border border-[#e9e9e9]">
-                        {(section.title || section.subtitle) && (
-                          <div className="py-[10px] px-[24px] md:px-[30px] border-b border-[#e9e9e9] pb-[10px]">
-                            {section.title && (
-                              <h2 className="text-[18px] md:text-[24px] font-semibold text-[#e87816] tracking-wide uppercase">
-                                {section.title}
-                              </h2>
-                            )}
-                            {section.subtitle && (
-                              <p className="text-[14px] md:text-[16px] text-[#505050]">{section.subtitle}</p>
-                            )}
-                          </div>
+                  return (
+                    <div key={key} id={key} className="border border-[#e9e9e9]">
+                      {(section.title || section.subtitle) && (
+                        <div className="py-[10px] px-[24px] md:px-[30px] border-b border-[#e9e9e9] pb-[10px]">
+                          {section.title && (
+                            <h2 className="text-[18px] md:text-[24px] font-semibold text-[#e87816] tracking-wide uppercase">
+                              {section.title}
+                            </h2>
+                          )}
+                          {section.subtitle && (
+                            <p className="text-[14px] md:text-[16px] text-[#505050]">{section.subtitle}</p>
+                          )}
+                        </div>
+                      )}
+
+                      <div className="p-[24px] md:p-[30px] flex flex-col gap-4 md:gap-6">
+                        {section.description && (
+                          <p className="text-[14px] md:text-[16px] text-[#505050] leading-relaxed text-justify whitespace-pre-line">
+                            {section.description}
+                          </p>
                         )}
 
-                        <div className="p-[24px] md:p-[30px] flex flex-col gap-4 md:gap-6">
-                          {section.description && (
-                            <p className="text-[14px] md:text-[16px] text-[#505050] leading-relaxed text-justify whitespace-pre-line">
-                              {section.description}
-                            </p>
-                          )}
-
-                          {hasImages && (
-                            <div className="w-full max-w-full overflow-hidden">
-                              <Swiper
-                                modules={[Autoplay]}
-                                spaceBetween={16}
-                                slidesPerView={1}
-                                loop={true}
-                                speed={1000}
-                                autoplay={{
-                                  disableOnInteraction: false,
-                                  pauseOnMouseEnter: true,
-                                }}
-                                allowTouchMove={true}
-                                breakpoints={{
-                                  640: {
-                                    slidesPerView: section.images && section.images.length > 1 ? 2 : 1,
-                                  },
-                                }}
-                                className="infrastructure-swiper w-full"
-                              >
-                                {section.images &&
-                                  section.images.map((imgUrl, index) => (
-                                    <SwiperSlide key={index}>
-                                      <div className="overflow-hidden w-full h-[200px] sm:h-[260px] md:h-[320px] rounded-md relative">
-                                        <img
-                                          onClick={() =>
-                                            setActiveGallery({
-                                              images: section.images,
-                                              currentIndex: index,
-                                            })
-                                          }
-                                          src={imgUrl}
-                                          alt={`${section.title || 'Campus Section'} view ${index + 1}`}
-                                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300 absolute inset-0"
-                                          loading="lazy"
-                                        />
-                                      </div>
-                                    </SwiperSlide>
-                                  ))}
-
-                                {section.image && (
-                                  <SwiperSlide>
+                        {hasImages && (
+                          <div className="w-full max-w-full overflow-hidden">
+                            <Swiper
+                              modules={[Autoplay]}
+                              spaceBetween={16}
+                              slidesPerView={1}
+                              loop={true}
+                              speed={1000}
+                              autoplay={{
+                                disableOnInteraction: false,
+                                pauseOnMouseEnter: true,
+                              }}
+                              allowTouchMove={true}
+                              breakpoints={{
+                                640: {
+                                  slidesPerView: section.images && section.images.length > 1 ? 2 : 1,
+                                },
+                              }}
+                              className="infrastructure-swiper w-full"
+                            >
+                              {section.images &&
+                                section.images.map((imgUrl, index) => (
+                                  <SwiperSlide key={index}>
                                     <div className="overflow-hidden w-full h-[200px] sm:h-[260px] md:h-[320px] rounded-md relative">
                                       <img
                                         onClick={() =>
                                           setActiveGallery({
-                                            images: [section.image],
-                                            currentIndex: 0,
+                                            images: section.images,
+                                            currentIndex: index,
                                           })
                                         }
-                                        src={section.image}
-                                        alt={section.title || 'Campus'}
+                                        src={imgUrl}
+                                        alt={`${section.title || 'Campus Section'} view ${index + 1}`}
                                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-300 absolute inset-0"
                                         loading="lazy"
                                       />
                                     </div>
                                   </SwiperSlide>
-                                )}
-                              </Swiper>
-                            </div>
-                          )}
-                        </div>
+                                ))}
+
+                              {section.image && (
+                                <SwiperSlide>
+                                  <div className="overflow-hidden w-full h-[200px] sm:h-[260px] md:h-[320px] rounded-md relative">
+                                    <img
+                                      onClick={() =>
+                                        setActiveGallery({
+                                          images: [section.image],
+                                          currentIndex: 0,
+                                        })
+                                      }
+                                      src={section.image}
+                                      alt={section.title || 'Campus'}
+                                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300 absolute inset-0"
+                                      loading="lazy"
+                                    />
+                                  </div>
+                                </SwiperSlide>
+                              )}
+                            </Swiper>
+                          </div>
+                        )}
                       </div>
-                    );
-                  })}
-                </motion.div>
+                    </div>
+                  );
+                })}
+              </motion.div>
+
+              {/* ── BOTTOM SECTIONS ──────────────────────────────────── */}
+              <div className="flex flex-col gap-8">
+                {sidebarVideos.length > 0 && <VideosSection videoUrls={sidebarVideos} />}
+                <CertBannersSection />
+                <QuickLinksSection />
               </div>
             </div>
-          </motion.div>
-
-          <CourseQuickLinks videoUrls={sidebarVideos} />
-        </div>
+          </div>
+        </motion.div>
       </section>
 
       {/* ── Lightbox modal ─────────────────────────────────────────────────── */}

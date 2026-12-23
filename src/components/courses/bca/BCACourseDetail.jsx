@@ -48,7 +48,7 @@ import {
 } from 'lucide-react';
 import parse from 'html-react-parser';
 import CourseNavigation from '../CourseNavigation';
-import CourseQuickLinks from '../CourseQuickLinks';
+import { EnquiryFormInline, VideosSection, CertBannersSection, QuickLinksSection } from '../CourseQuickLinks';
 import Image from 'next/image';
 
 // ── Icon registry ──────────────────────────────────────────────────────────────
@@ -224,18 +224,17 @@ export default function BCACourseDetail({ bcaContent = {} }) {
 
   return (
     <section className="max-w-[1400px] mx-auto md:px-[16px] w-full md:pt-[24px] pb-[64px]">
-      <div className="flex flex-col xl:flex-row gap-6">
-        {/* ── Main Content ─────────────────────────────────────────────────── */}
-        <motion.div
-          className="flex-1 text-[#444444]"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
-        >
-          <div className="flex flex-col md:flex-row md:gap-6 gap-4">
-            <CourseNavigation sections={NAV_SECTIONS} />
+      <motion.div
+        className="text-[#444444]"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+      >
+        <div className="flex flex-col md:flex-row md:gap-6 gap-4">
+          <CourseNavigation sections={NAV_SECTIONS} />
 
+          <div className="flex-1 min-w-0 flex flex-col gap-8">
             <div className="border border-[#e9e9e9] bg-white rounded-lg p-6 md:mx-0 mx-[16px]">
               <motion.div initial={false} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
                 {/* ── OVERVIEW ─────────────────────────────────────────────── */}
@@ -353,21 +352,23 @@ export default function BCACourseDetail({ bcaContent = {} }) {
                     {/* Why IPS */}
                     {(whyIpsHeading || whyIpsIntro || whyIpsPoints.length > 0) && (
                       <div className="space-y-4 mb-8">
-                        {whyIpsHeading && (
-                          <h2 className="text-lg font-bold text-gray-800 mb-4 font-rubik">{whyIpsHeading}</h2>
-                        )}
-                        {whyIpsIntro && (
-                          <p className="text-[#444444] lg:text-[16px] text-[14px] font-rubik leading-[1.8] mb-1">
-                            {whyIpsIntro}
-                          </p>
-                        )}
-                        {whyIpsPoints.length > 0 && (
-                          <ul className="list-disc pl-4 text-[#444444] lg:text-[16px] text-[14px] font-rubik leading-[1.8]">
-                            {whyIpsPoints.map((point, i) => (
-                              <li key={i}>{parse(point)}</li>
-                            ))}
-                          </ul>
-                        )}
+                        <div className="w-full">
+                          {whyIpsHeading && (
+                            <h2 className="text-lg font-bold text-gray-800 mb-4 font-rubik">{whyIpsHeading}</h2>
+                          )}
+                          {whyIpsIntro && (
+                            <p className="text-[#444444] lg:text-[16px] text-[14px] font-rubik leading-[1.8] mb-1">
+                              {whyIpsIntro}
+                            </p>
+                          )}
+                          {whyIpsPoints.length > 0 && (
+                            <ul className="list-disc pl-4 text-[#444444] lg:text-[16px] text-[14px] font-rubik leading-[1.8]">
+                              {whyIpsPoints.map((point, i) => (
+                                <li key={i} dangerouslySetInnerHTML={{ __html: point }} />
+                              ))}
+                            </ul>
+                          )}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -562,12 +563,16 @@ export default function BCACourseDetail({ bcaContent = {} }) {
                 )}
               </motion.div>
             </div>
-          </div>
-        </motion.div>
 
-        {/* ── SIDEBAR ──────────────────────────────────────────────────────── */}
-        <CourseQuickLinks videoUrls={sidebarVideos} />
-      </div>
+            {/* ── BOTTOM SECTIONS ─────────────────────────────────────── */}
+            <div className="flex flex-col gap-8 md:mx-0 mx-[16px]">
+              {sidebarVideos.length > 0 && <VideosSection videoUrls={sidebarVideos} />}
+              <CertBannersSection />
+              <QuickLinksSection />
+            </div>
+          </div>
+        </div>
+      </motion.div>
     </section>
   );
 }

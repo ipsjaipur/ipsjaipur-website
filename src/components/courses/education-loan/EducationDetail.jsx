@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import CourseQuickLinks from '../CourseQuickLinks';
+import { EnquiryFormInline, VideosSection, CertBannersSection, QuickLinksSection } from '../CourseQuickLinks';
 import { cloudinaryImage } from '@/_utils/cloudinaryImage';
 
 // ─── Static fallback defaults — exact original production content ──────────────
@@ -91,16 +91,13 @@ export default function EducationDetail({ pageContent = {} }) {
 
   // ── Videos ─────────────────────────────────────────────────────────────────
   const videoUrls =
-    videosData.videoUrls?.length > 0
-      ? [...videosData.videoUrls].sort((a, b) => (a.order || 0) - (b.order || 0))
-      : DEFAULT_VIDEO_URLS;
+    videosData.videoUrls?.length > 0 ? [...videosData.videoUrls].sort((a, b) => (a.order || 0) - (b.order || 0)) : [];
 
   return (
     <section className="max-w-[1400px] mx-auto md:px-[16px] w-full md:pt-[24px] pb-[64px]">
-      <div className="flex flex-col xl:flex-row gap-6">
-        {/* Main Content */}
+      <div className="flex flex-col gap-8">
         <motion.div
-          className="flex-1 text-[#505050]"
+          className="text-[#505050]"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -118,28 +115,32 @@ export default function EducationDetail({ pageContent = {} }) {
                     <img src={mainImageUrl} alt={mainHeading} className="w-full h-auto object-cover" loading="lazy" />
                   </div>
                 )}
+                <div className="md:flex gap-12 w-full">
+                  <div className="space-y-4">
+                    {introParagraphs.map((para, index) => (
+                      <p
+                        key={index}
+                        className="text-[#505050] lg:text-[16px] text-[14px] font-rubik font-normal leading-[1.8]"
+                      >
+                        {para}
+                      </p>
+                    ))}
 
-                <div className="space-y-4">
-                  {introParagraphs.map((para, index) => (
-                    <p
-                      key={index}
-                      className="text-[#505050] lg:text-[16px] text-[14px] font-rubik font-normal leading-[1.8]"
-                    >
-                      {para}
+                    <p className="text-[#505050] lg:text-[16px] text-[14px] font-rubik font-bold leading-[1.8]">
+                      {boldParagraph}
                     </p>
-                  ))}
 
-                  <p className="text-[#505050] lg:text-[16px] text-[14px] font-rubik font-bold leading-[1.8]">
-                    {boldParagraph}
-                  </p>
+                    <p className="text-[#505050] lg:text-[16px] text-[14px] font-rubik font-normal leading-[1.8] italic">
+                      {vidyaLakshmiNote}
+                    </p>
 
-                  <p className="text-[#505050] lg:text-[16px] text-[14px] font-rubik font-normal leading-[1.8] italic">
-                    {vidyaLakshmiNote}
-                  </p>
-
-                  <p className="text-[#505050] lg:text-[16px] text-[14px] font-rubik font-normal leading-[1.8] italic">
-                    {officialsNote}
-                  </p>
+                    <p className="text-[#505050] lg:text-[16px] text-[14px] font-rubik font-normal leading-[1.8] italic">
+                      {officialsNote}
+                    </p>
+                  </div>
+                  <div className="w-full max-w-[490px] lg:p-4 lg:mt-0 mt-4">
+                    <EnquiryFormInline />
+                  </div>
                 </div>
               </div>
 
@@ -211,9 +212,11 @@ export default function EducationDetail({ pageContent = {} }) {
             </motion.div>
           </div>
         </motion.div>
-
-        {/* Sidebar with Quick Links and Videos */}
-        <CourseQuickLinks videoUrls={videoUrls} />
+        <div className="flex flex-col gap-8 md:mx-0 mx-[16px]">
+          <VideosSection videoUrls={videoUrls} />
+          <CertBannersSection />
+          <QuickLinksSection />
+        </div>
       </div>
     </section>
   );

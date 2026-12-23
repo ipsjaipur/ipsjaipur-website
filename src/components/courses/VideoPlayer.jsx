@@ -60,7 +60,7 @@ export default function VideoPlayer({ isOpen, videoUrl, onClose }) {
             </button>
 
             {/* Video Container */}
-            <div className="relative aspect-video w-full bg-black">
+            <div className="relative aspect-video w-full bg-black h-full">
               <iframe
                 src={videoUrl}
                 title="Video Player"

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import SidebarLayout from '../common/SidebarLayout';
 import Breadcrumb from '../common/Breadcrumb';
 import CommonBanner from '../courses/CommonBanner';
-import CourseQuickLinks from '../courses/CourseQuickLinks';
+import { EnquiryFormInline, VideosSection, CertBannersSection, QuickLinksSection } from '../courses/CourseQuickLinks';
 import { cloudinaryImage } from '@/_utils/cloudinaryImage';
 
 export default function MainFaculty({ facultyContent }) {
@@ -49,11 +49,10 @@ export default function MainFaculty({ facultyContent }) {
       <CommonBanner pageTitle={bannerTitle} bgImageUrl={bannerImageUrl} position={bannerPosition} />
       <Breadcrumb pageName={bannerTitle} />
       <div className="max-w-[1400px] mx-auto md:px-[16px] w-full md:pt-[24px] pb-[64px]">
-        <div className="flex flex-col xl:flex-row gap-6 md:gap-8 justify-center">
+        <div className="flex flex-col gap-8">
           <SidebarLayout tabs={facultyTabs} activeTab={activeTab} onTabClick={setActiveTab}>
-            <div className="flex flex-col xl:flex-row gap-6 md:gap-8 px-[16px] md:px-0 pb-[14px]">
+            <div className="flex flex-col gap-6 px-[16px] md:px-0 pb-[14px]">
               <div className="flex-1">
-                {/* ── Core & Visiting Faculty tab ─────────────────────────── */}
                 {activeTab === 'visiting-faculty' && (
                   <div className="text-[#444444] border border-[#e9e9e9]">
                     <div className="flex items-center border-b border-[#e9e9e9] pt-[10px] pb-[10px] px-[24px] md:px-[30px]">
@@ -148,7 +147,6 @@ export default function MainFaculty({ facultyContent }) {
                   </div>
                 )}
               </div>
-              <CourseQuickLinks videoUrls={videoUrls} />
             </div>
           </SidebarLayout>
         </div>

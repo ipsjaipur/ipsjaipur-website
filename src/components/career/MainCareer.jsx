@@ -3,7 +3,7 @@
 import React from 'react';
 import CommonBanner from '../courses/CommonBanner';
 import Breadcrumb from '../common/Breadcrumb';
-import CourseQuickLinks from '../courses/CourseQuickLinks';
+import { EnquiryFormInline, VideosSection, CertBannersSection, QuickLinksSection } from '../courses/CourseQuickLinks';
 import { cloudinaryImage } from '@/_utils/cloudinaryImage';
 
 // ─── Static fallback defaults — exact original production content ──────────────
@@ -102,11 +102,10 @@ export default function MainCareer({ pageContent = {} }) {
       <div className="flex flex-col gap-2 justify-center">
         <CommonBanner pageTitle={bannerTitle} normalFont={true} bgImageUrl={bannerImageUrl} position={bannerPosition} />
         <Breadcrumb pageName={bannerTitle} />
-        <div className="max-w-[1400px] mx-auto md:px-[16px] w-full md:pt-[24px] pb-[64px]">
-          <div className="flex flex-col xl:flex-row gap-6">
-            <div className="flex-1 text-[#505050]">
-              <div className="border border-[#e9e9e9] bg-white rounded-lg p-6 md:mx-0 mx-[16px]">
-                <div className="text-[#505050] font-[14px] md:font-[16px] font-normal text-justify md:p-4 rubik-font leading-relaxed flex flex-col gap-4 md:gap-6">
+        <div className="max-w-[1400px] mx-auto md:px-[16px] w-full md:pt-[24px] pb-[64px] flex flex-col gap-8">
+          <div className="text-[#505050]">
+            <div className="border border-[#e9e9e9] bg-white rounded-lg p-6 md:mx-0 mx-[16px]">
+              <div className="text-[#505050] font-[14px] md:font-[16px] font-normal text-justify md:p-4 rubik-font leading-relaxed flex flex-col gap-4 md:gap-6">
                   <p>* {introParagraph}</p>
 
                   <h4 className="font-bold">{requirementsHeading}</h4>
@@ -138,9 +137,26 @@ export default function MainCareer({ pageContent = {} }) {
                 </div>
               </div>
             </div>
-            <CourseQuickLinks videoUrls={VIDEO_URLS} />
           </div>
-        </div>
+
+              <div className="mt-8 pt-8 border-t border-gray-200">
+                <EnquiryFormInline />
+              </div>
+
+
+              <div className="mt-8 pt-8 border-t border-gray-200">
+                <EnquiryFormInline />
+              </div>
+          {/* ── Enquiry form ──────────────────────────────────────────── */}
+          {/* ── Videos ────────────────────────────────────────────────── */}
+          <VideosSection videoUrls={VIDEO_URLS} />
+
+          {/* ── Free certifications ──────────────────────────────────── */}
+          <CertBannersSection />
+
+          {/* ── Quick links ──────────────────────────────────────────── */}
+          <QuickLinksSection />
+
       </div>
     </>
   );
