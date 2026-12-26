@@ -175,7 +175,8 @@ export default function Header() {
                     href={'https://admissions.ipsedu.in/'}
                     className="sm:text-[16px] text-[14px] px-[190px] font-montserrat text-ips-orange"
                   >
-                    Admissions closing soon for MBA | BBA | BCA 2026 - 27
+                    Admission Open for MBA 2027-29 Dual Major Specializations (Marketing / Finance/ HR / Data Analytics/
+                    IT)
                   </Link>
                 </Marquee>
               </div>
