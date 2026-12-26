@@ -172,11 +172,26 @@ export default function Header() {
                 <Marquee gradient={false} speed={70} pauseOnHover={true}>
                   <Link
                     target="_blank"
-                    href={'https://admissions.ipsedu.in/'}
+                    href={'/mba'}
                     className="sm:text-[16px] text-[14px] px-[190px] font-montserrat text-ips-orange"
                   >
                     Admission Open for MBA 2027-29 Dual Major Specializations (Marketing / Finance/ HR / Data Analytics/
                     IT)
+                  </Link>
+                  <Link
+                    target="_blank"
+                    href={'/bba'}
+                    className="sm:text-[16px] text-[14px] px-[190px] font-montserrat text-ips-orange"
+                  >
+                    Admission Open for BBA 2027 with Dual Specializations (Marketing / Finance/ HR / Data Analytics/
+                    IT).
+                  </Link>
+                  <Link
+                    target="_blank"
+                    href={'/bca'}
+                    className="sm:text-[16px] text-[14px] px-[190px] font-montserrat text-ips-orange"
+                  >
+                    Admission Open for BCA 2027-30
                   </Link>
                 </Marquee>
               </div>
